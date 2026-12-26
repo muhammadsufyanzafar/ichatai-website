@@ -15,6 +15,7 @@ The project is optimized for modern web performance and uses a component-driven 
 - Dark/light theme support
 - Smooth animations and transitions
 - Privacy and terms pages
+- App health page (`/service-status`, opened by the app) and footer status, live from the iChatAI server
 - Deployable as a static site via GitHub Pages
 
 ## Tech Stack

@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/#features', label: 'Features' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
+  { href: '/service-status', label: 'App Health' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
   { href: '/release-notes', label: 'Release Notes' },
@@ -59,7 +60,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}
@@ -68,14 +69,14 @@ export function Navbar() {
                   if (link.href === '/#features') handleSectionClick(event as MouseEvent<HTMLAnchorElement>, 'features');
                   if (link.href === '/#faq') handleSectionClick(event as MouseEvent<HTMLAnchorElement>, 'faq');
                 }}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className="text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-4">
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
@@ -91,7 +92,7 @@ export function Navbar() {
             </a>
           </div>
 
-          <div className="md:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-4">
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-2 text-muted-foreground"
@@ -114,7 +115,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-border overflow-hidden"
+            className="lg:hidden bg-background border-b border-border overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-4">
               {NAV_LINKS.map((link) => (

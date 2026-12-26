@@ -9,6 +9,7 @@ import Terms from '@/pages/terms';
 import ReleaseNotes from '@/pages/release-notes';
 import About from '@/pages/about';
 import Contact from '@/pages/contact';
+import ServiceStatus from '@/pages/service-status';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
@@ -22,6 +23,8 @@ function Router() {
       <Route path="/release-notes" component={ReleaseNotes} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      {/* The app opens this address: keep it. */}
+      <Route path="/service-status" component={ServiceStatus} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -1,7 +1,11 @@
 ﻿import { Link } from 'wouter';
 import { Github, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { summary, useStatus } from '@/lib/status';
+
+const DOT = { good: 'bg-emerald-400', warn: 'bg-amber-400', bad: 'bg-red-400' };
 
 export function Footer() {
+  const { level, title } = summary(useStatus());
   return (
     <footer className="bg-slate-950 text-slate-300 border-t border-slate-800 mt-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-secondary/5 pointer-events-none" />
@@ -21,6 +25,10 @@ export function Footer() {
             <p className="max-w-md text-slate-400 leading-7">
               iChatAI is a modern conversational assistant built for secure chat, reliable sync, and smart productivity features. Experience an elegant interface with strong privacy and fast performance.
             </p>
+            <Link href="/service-status" className="flex w-fit items-center gap-2 text-sm text-slate-300 hover:text-white transition-colors">
+              <span className={`w-2 h-2 rounded-full ${level ? DOT[level] : 'bg-slate-500'}`} aria-hidden="true" />
+              {title}
+            </Link>
             <div className="space-y-2 text-sm text-slate-400">
               <p>Built by Muhammad Sufyan Zafar</p>
               <a
@@ -47,6 +55,9 @@ export function Footer() {
                 </li>
                 <li>
                   <Link href="/release-notes" className="hover:text-white transition-colors">Release Notes</Link>
+                </li>
+                <li>
+                  <Link href="/service-status" className="hover:text-white transition-colors">App Health</Link>
                 </li>
               </ul>
             </div>

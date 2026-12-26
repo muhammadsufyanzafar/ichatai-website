@@ -38,6 +38,10 @@ export default function Contact() {
                 <li>Portfolio contact page: <a href="https://muhammadsufyanzafar.github.io/portfolio/#contact" className="text-primary hover:underline">muhammadsufyanzafar.github.io/portfolio/#contact</a></li>
               </ul>
 
+              <p>
+                Is something not working? Look at <a href="/service-status" className="text-primary hover:underline">App health</a> first: it shows whether the problem is on our side.
+              </p>
+
               <h2>What to Include</h2>
               <p>
                 To help us respond faster, please include:
