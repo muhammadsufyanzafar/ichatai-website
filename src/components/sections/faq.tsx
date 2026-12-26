@@ -1,86 +1,46 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
 import { ChevronDown } from 'lucide-react';
+import { Link } from 'wouter';
+import { SERVER } from '@/lib/status';
 
-const faqs = [
-  {
-    q: "What is iChatAI?",
-    a: "iChatAI is a premium AI chatbot Android app developed by Muhammad Sufyan Zafar. It connects you to advanced Large Language Models, allowing you to generate content, organize conversations, and save custom prompts in a beautifully designed, privacy-focused interface."
-  },
-  {
-    q: "Is my data private?",
-    a: "Yes. By default, all your chats and prompts are stored locally on your device using a secure Room Database. If you enable Cloud Sync, data is backed up to your personal Google Drive (AppDataFolder) which only you can access."
-  },
-  {
-    q: "How does Cloud Sync work?",
-    a: "We use the Google Drive API's AppDataFolder. This is a special, hidden folder in your Google Drive specifically meant for application data. It doesn't clutter your main Drive view, and more importantly, it ensures your data remains firmly under your control."
-  },
-  {
-    q: "Does the developer access my chats?",
-    a: "Absolutely not. We have zero access to your chat history, prompts, or personal data. The app communicates directly with OpenRouter for AI processing and your Google Drive for backups."
-  },
-  {
-    q: "Which AI models are supported?",
-    a: "iChatAI connects through OpenRouter, giving you access to the latest and most advanced LLMs available, ensuring high-quality, fast, and context-aware responses."
-  },
-  {
-    q: "How are credits earned?",
-    a: "You can earn free credits daily just by checking into the app. If you need more, you can optionally watch reward ads to instantly boost your balance. There are no mandatory subscriptions required to use the core features."
-  },
-  {
-    q: "Can I use it offline?",
-    a: "While you can view your past chats and organize your prompt library offline, an active internet connection is required to send new messages to the AI models and to sync data to the cloud."
-  }
+const FAQS = [
+  { question: 'Is my data private?', answer: "Your chats and prompts are saved on your device, not on our server. To get a reply, your message is sent through our server to an AI model. Some AI companies, including those behind our free models, may keep messages or use them for training, so please don't send anything you want to keep secret. Our Privacy Policy has the details." },
+  { question: 'Does the developer read my chats?', answer: 'No. Messages pass through our server on their way to the AI model, but it does not store them. We only see what you choose to send us: a reply you report, or feedback. Our server also keeps your credit balance and how many messages you have sent. We cannot open the backup in your Google Drive.' },
+  { question: 'How does the backup work?', answer: "If you turn on Cloud Sync, the app saves your chats, prompts and settings to a hidden app folder in your own Google Drive. It doesn't clutter your files, and you can delete the backup in the app at any time." },
+  { question: 'Which AI models can I use?', answer: 'The list on this page is the one in the app right now. The models come through OpenRouter, a service that connects apps to many AI companies, and the list can change.' },
+  { question: 'How do I earn credits?', answer: 'Check in once a day, or watch a short ad if you want more. Free models do not need credits, and you do not need a subscription.' },
+  { question: 'Does it work without internet?', answer: 'You can read your saved chats and prompts offline. New messages, backups and check-ins need an internet connection.' },
 ];
 
+/** Questions the owner wrote for the app in the control panel come after the ones about this website's topics. */
+function useQuestions() {
+  const { data = [] } = useQuery({
+    queryKey: ['faqs'],
+    queryFn: async (): Promise<typeof FAQS> => (await fetch(`${SERVER}/v1/faqs`)).json(),
+    select: (faqs) => (Array.isArray(faqs) ? faqs : []),
+    retry: 1,
+    staleTime: Infinity,
+  });
+  return [...FAQS, ...data.filter((faq) => !FAQS.some((own) => own.question === faq.question))];
+}
+
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
   return (
-    <section id="faq" className="py-24 relative">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
-          <p className="text-muted-foreground">Everything you need to know about the app.</p>
-        </div>
-
-        <div className="space-y-4">
-          {faqs.map((faq, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05 }}
-              className={`glass-card rounded-2xl overflow-hidden transition-all duration-300 border ${openIndex === idx ? 'border-primary/50 shadow-[0_0_20px_rgba(139,92,246,0.1)]' : 'border-border hover:border-primary/30'}`}
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-                className="w-full text-left px-6 py-5 flex items-center justify-between font-semibold text-lg focus:outline-none"
-              >
-                <span className="pr-4">{faq.q}</span>
-                <ChevronDown 
-                  className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-300 ${openIndex === idx ? 'rotate-180 text-primary' : ''}`} 
-                />
-              </button>
-              
-              <AnimatePresence>
-                {openIndex === idx && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <div className="px-6 pb-5 text-muted-foreground leading-relaxed border-t border-border/50 pt-4 mt-2">
-                      {faq.a}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          ))}
-        </div>
+    <section id="faq" className="mx-auto grid max-w-6xl gap-10 px-5 pt-20 sm:px-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16 lg:pt-28">
+      <div>
+        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Good questions</h2>
+        <p className="mt-4 text-lg text-muted-foreground">Yours is not here? <Link href="/contact" className="link">Ask us</Link>.</p>
+      </div>
+      <div className="divide-y divide-border border-y border-border">
+        {useQuestions().map(({ question, answer }) => (
+          <details key={question} className="question group">
+            <summary className="flex list-none items-center justify-between gap-6 py-5 text-lg font-semibold">
+              {question}
+              <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform duration-250 ease-(--ease-out) group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="max-w-2xl whitespace-pre-line pb-6 leading-relaxed text-muted-foreground">{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

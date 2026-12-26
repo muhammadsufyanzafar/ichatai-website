@@ -1,7 +1,6 @@
+import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from '@/components/ui/toaster';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { ThemeProvider } from '@/components/theme-provider';
+import { ThemeProvider } from 'next-themes';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
 import Privacy from '@/pages/privacy';
@@ -10,11 +9,24 @@ import ReleaseNotes from '@/pages/release-notes';
 import About from '@/pages/about';
 import Contact from '@/pages/contact';
 import ServiceStatus from '@/pages/service-status';
-import { Route, Switch, Router as WouterRouter } from 'wouter';
+import { PAGES } from '@/lib/pages';
+import { Route, Switch, Router as WouterRouter, useLocation } from 'wouter';
 
 const queryClient = new QueryClient();
 
+/** A new page starts at its top, or at the part named after the # in the address. */
+function usePageStart() {
+  const [location] = useLocation();
+  useEffect(() => {
+    document.title = (PAGES[location.replace(/(.)\/$/, '$1')] ?? { title: 'Page not found - iChatAI' }).title;
+    const part = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (part) part.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location]);
+}
+
 function Router() {
+  usePageStart();
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -33,13 +45,10 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <TooltipProvider>
-          <WouterRouter base={(import.meta.env.BASE_URL ?? '/').replace(/\/$/, '')}>
-            <Router />
-          </WouterRouter>
-          <Toaster />
-        </TooltipProvider>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+        <WouterRouter base={(import.meta.env.BASE_URL ?? '/').replace(/\/$/, '')}>
+          <Router />
+        </WouterRouter>
       </ThemeProvider>
     </QueryClientProvider>
   );

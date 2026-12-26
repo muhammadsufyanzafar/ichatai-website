@@ -1,42 +1,40 @@
 # iChatAI Website
 
-A modern, polished marketing website for iChatAI, showcasing the platform’s AI capabilities, cloud sync features, prompt library, and trust signals. The site is designed to be fast, responsive, and visually engaging for visitors exploring the product.
+The website of iChatAI, an AI chat app for Android: what the app does, live app health, release notes, help and the legal pages.
 
-## Description
+## Connected to the server
 
-iChatAI Website is a React-based landing page experience built with Vite and TypeScript. It presents a compelling overview of the product through sections such as hero content, feature highlights, AI model support, cloud synchronization, testimonials, FAQs, and strong call-to-action areas.
+The website shows what the owner sets in the control panel, without publishing the website again. All requests are in `src/lib/status.ts`, `faq.tsx` and `contact.tsx`; the server is in the app's repository, folder `server`.
 
-The project is optimized for modern web performance and uses a component-driven UI approach with Tailwind CSS and reusable UI primitives.
+| On the website | From the control panel |
+|---|---|
+| Bar at the top of every page | Announcement, maintenance mode, problems |
+| Model list and App health | Models and how they are doing right now |
+| Check-in week and ad reward | Pricing |
+| Questions | English questions in Content, after the ones in `faq.tsx` |
+| Newest version, download link, release notes | App update in Content |
+| Contact form | Messages arrive in the Inbox |
 
-## Features
+If the server does not answer, the pages still work with their own text.
 
-- Responsive landing page design
-- Multiple content sections including hero, features, AI models, cloud sync, testimonials, and FAQ
-- Dark/light theme support
-- Smooth animations and transitions
-- Privacy and terms pages
-- App health page (`/service-status`, opened by the app) and footer status, live from the iChatAI server
-- Deployable as a static site via GitHub Pages
+## Rules
+
+- `/privacy`, `/terms`, `/release-notes` and `/service-status` are opened by the app. Never rename them.
+- A new page needs a route in `src/App.tsx` and an entry in `src/lib/pages.ts`. The build makes one file per address from that list, and the sitemap.
+- The home page keeps the app's name, its purpose, why it uses Google Drive, and links to the privacy policy and terms. Google checks this.
+- Only claims that are true in the app. When the server stores something new, change `src/pages/privacy.tsx` too.
+- Colours and motion are in `src/index.css`. Animations use `transform` and `opacity`, stay short, and only fade for people who ask for less motion. The guides in `.claude/skills` (MIT, by Emil Kowalski) say more.
 
 ## Tech Stack
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Radix UI primitives
-- Framer Motion
-- Wouter for routing
-- TanStack Query
-- shadcn-style component architecture
+React 19, TypeScript, Vite, Tailwind CSS, Wouter for routing, TanStack Query.
 
 ## Project Structure
 
-- src/components – reusable layout and section components
-- src/pages – main pages such as home, privacy, and terms
-- src/ui – shared UI building blocks
-- src/lib – utility helpers
-- public – static assets
+- src/components – header, footer, page frame, and the sections of the home page
+- src/pages – one file per page
+- src/lib – page list and server connection
+- public – pictures and files for search engines
 
 ## Getting Started
 
@@ -57,7 +55,7 @@ npm install
 npm run dev
 ```
 
-This starts the local Vite development server.
+This starts the local Vite development server. It uses the live server; set `VITE_SERVER_URL` to use a local one.
 
 ### Build
 
@@ -77,7 +75,7 @@ npm run preview
 npm run deploy
 ```
 
-The deployment script publishes the built site from the dist folder to GitHub Pages.
+This puts the built site from the dist folder on GitHub Pages. It can take up to 5 minutes until everybody sees it.
 
 ## Contribution
 

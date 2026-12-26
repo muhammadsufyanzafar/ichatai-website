@@ -1,45 +1,23 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 
 export function BackToTop() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener('scroll', toggleVisibility);
-    return () => window.removeEventListener('scroll', toggleVisibility);
+    const update = () => setVisible(window.scrollY > 1200);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 rounded-full bg-primary text-white shadow-lg shadow-primary/25 z-40 hover:bg-primary/90 transition-colors"
-          aria-label="Back to top"
-          data-testid="button-back-to-top"
-        >
-          <ArrowUp className="w-5 h-5" />
-        </motion.button>
-      )}
-    </AnimatePresence>
+    <button
+      onClick={() => window.scrollTo({ top: 0 })}
+      inert={!visible}
+      className={`fixed bottom-5 right-5 z-30 grid size-12 place-items-center rounded-full border border-border bg-card shadow-lg transition-[opacity,transform] duration-200 ease-(--ease-out) active:scale-97 ${visible ? '' : 'translate-y-2 opacity-0'}`}
+      aria-label="Back to top"
+    >
+      <ArrowUp className="size-5" />
+    </button>
   );
 }

@@ -1,63 +1,34 @@
-import { motion } from 'framer-motion';
-import { Layout } from '@/components/layout';
+import { Link } from 'wouter';
+import { Page, Prose } from '@/components/page';
+import { SUPPORT } from '@/lib/pages';
 
 export default function About() {
   return (
-    <Layout>
-      <div className="pt-32 pb-20 relative">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-secondary/10 rounded-[100%] blur-[120px] pointer-events-none" />
+    <Page title="About iChatAI" intro="An AI chat app for Android, made and looked after by one developer, Muhammad Sufyan Zafar.">
+      <Prose>
+        <h2>What it is for</h2>
+        <p>
+          iChatAI puts different AI models into one simple chat. You ask a question, get help with a text, let something be explained to you, or send a photo and ask about it. If one model does not give you a good answer, you can ask another one in the same chat.
+        </p>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">About iChatAI</h1>
-            <p className="text-muted-foreground mb-12 text-lg">
-              iChatAI is designed to bring fast, private, and intelligent conversational assistance to your mobile device. We focus on seamless workflows, safe storage, and a powerful AI experience.
-            </p>
+        <h2>What matters to us</h2>
+        <ul>
+          <li><strong>Your chats belong to you.</strong> They are saved on your phone. A backup goes to your own Google Drive, and only if you turn it on.</li>
+          <li><strong>You know where your messages go.</strong> An AI company has to receive a message to answer it. Our <Link href="/privacy">Privacy Policy</Link> says who that is and what they may do with it.</li>
+          <li><strong>You can see when something is broken.</strong> <Link href="/service-status">App health</Link> shows whether the app and each model are working, live.</li>
+          <li><strong>It should speak your language.</strong> The app comes in 10 languages, from Arabic to Urdu.</li>
+        </ul>
 
-            <div className="prose prose-lg dark:prose-invert max-w-none glass-card p-8 md:p-12 rounded-3xl">
-              <h2>Our Mission</h2>
-              <p>
-                Our mission is to make advanced AI accessible and helpful for everyday tasks. Whether you need quick answers, creative writing help, or smarter planning tools, iChatAI aims to be the assistant you trust.
-              </p>
+        <h2>How it is paid for</h2>
+        <p>
+          The app is free. It shows short ads that you can choose to watch in exchange for credits, and you can also earn credits by checking in each day. There is nothing to buy in the app at the moment.
+        </p>
 
-              <h2>What Makes iChatAI Different</h2>
-              <ul>
-                <li><strong>Privacy-first design:</strong> Chat history and custom prompts are stored locally unless you opt in to cloud sync.</li>
-                <li><strong>Reliable sync:</strong> Optional Google Drive backup keeps your data safe and accessible across devices.</li>
-                <li><strong>Smart assistant features:</strong> Built-in prompts, conversation history organization, and quick actions help you move faster.</li>
-                <li><strong>Transparent integrations:</strong> We only use third-party services to power AI, analytics, and ads, and we clearly explain how they work.</li>
-              </ul>
-
-              <h2>Core Features</h2>
-              <ol>
-                <li><strong>AI chat experience:</strong> Natural chat interface with support for context-aware responses.</li>
-                <li><strong>Prompt library:</strong> Prebuilt prompts for productivity, learning, creativity, and more.</li>
-                <li><strong>Cloud sync:</strong> Secure Google Drive backup for chat history, settings, and prompt collections.</li>
-                <li><strong>Rewards and credits:</strong> Earn credits with daily check-ins and optional reward ads.</li>
-              </ol>
-
-              <h2>Team & Support</h2>
-              <p>
-                iChatAI is built and maintained by Muhammad Sufyan Zafar. Our team is committed to rapid improvements, strong privacy protections, and responsive support for every user.
-              </p>
-
-              <h2>Commitment to Quality</h2>
-              <p>
-                We regularly update the app with bug fixes, stability improvements, and new AI features. Every release is intended to make the experience faster, more reliable, and more useful for your daily routines.
-              </p>
-
-              <h2>Get in Touch</h2>
-              <p>
-                If you have questions, ideas, or feedback, visit the <a href="/contact" className="text-primary hover:underline">Contact Us</a> page or reach out through the support link in the footer.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </Layout>
+        <h2>Who makes it</h2>
+        <p>
+          Muhammad Sufyan Zafar designs, builds and supports iChatAI. You can see more of this work <a href={SUPPORT}>in the portfolio</a>, or <Link href="/contact">send a message</Link> with a question or an idea.
+        </p>
+      </Prose>
+    </Page>
   );
 }

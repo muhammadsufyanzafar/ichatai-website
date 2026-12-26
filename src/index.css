@@ -1,147 +1,207 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
-@import 'tw-animate-css';
+/* The shadcn parts are not used by any page, so their styles stay out of the website. */
+@source not './components/ui';
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--background);
+  --color-brand: var(--brand);
+  --color-tint: var(--tint);
+  --color-peach: var(--peach);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: #fff;
 
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-card-border: hsl(var(--card-border));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-popover-border: hsl(var(--popover-border));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --font-sans: var(--app-font-sans);
-  --font-serif: var(--app-font-serif);
-  --font-mono: var(--app-font-mono);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --animate-gradient: gradient 8s linear infinite;
-  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
+/* The colours of the Android app (ui/theme/Color.kt), so both look like one product. */
 :root {
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
-  
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 262 83% 58%;
+  --background: #fafafb;
+  --foreground: #17171c;
+  --card: #ffffff;
+  --muted: #f1f1f4;
+  --muted-foreground: #5a5a66;
+  --border: #e3e3ea;
+  --primary: #6d4ae8;
+  --brand: #6d4ae8;
+  --tint: #ece8fc;
+  --peach: #ffcfa8;
+  --destructive: #d12f2f;
+  color-scheme: light;
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --card-border: 214 32% 91%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  --popover-border: 214 32% 91%;
-
-  --primary: 262 83% 58%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 200 98% 39%;
-  --secondary-foreground: 0 0% 100%;
-
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 19% 35%;
-
-  --accent: 210 40% 96%;
-  --accent-foreground: 222 47% 11%;
-
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
-
-  --app-font-sans: 'Plus Jakarta Sans', sans-serif;
-  --app-font-serif: Georgia, serif;
-  --app-font-mono: Menlo, monospace;
-  
-  --radius: 1rem;
+  /* Motion: enter and leave = out, move across the screen = in-out. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  interpolate-size: allow-keywords;
 }
 
 .dark {
-  --background: 228 22% 9%;
-  --foreground: 0 0% 100%;
-  
-  --border: 215 25% 27%;
-  --input: 215 25% 27%;
-  --ring: 258 90% 66%;
-
-  --card: 224 20% 15%;
-  --card-foreground: 0 0% 100%;
-  --card-border: 215 25% 27%;
-
-  --popover: 224 20% 15%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 215 25% 27%;
-
-  --primary: 258 90% 66%;
-  --primary-foreground: 0 0% 100%;
-
-  --secondary: 198 93% 60%;
-  --secondary-foreground: 0 0% 100%;
-
-  --muted: 215 25% 15%;
-  --muted-foreground: 215 16% 65%;
-
-  --accent: 215 25% 15%;
-  --accent-foreground: 0 0% 100%;
-
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 0 0% 100%;
-}
-
-@keyframes gradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(0.98); }
+  --background: #0e0e11;
+  --foreground: #f4f4f5;
+  --card: #17171b;
+  --muted: #212127;
+  --muted-foreground: #a6a6b0;
+  --border: #2e2e36;
+  --primary: #a78bfa;
+  --tint: #2a2440;
+  --destructive: #f87171;
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
-  
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
-    @apply font-sans antialiased bg-background text-foreground transition-colors duration-300;
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled), summary {
+    cursor: pointer;
   }
 }
 
-.glass-card {
-  @apply bg-white/70 dark:bg-[#1E222D]/60 backdrop-blur-xl border border-white/20 dark:border-primary/20 shadow-[0_8px_32px_rgba(139,92,246,0.05)] dark:shadow-[0_8px_32px_rgba(139,92,246,0.1)];
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold;
+    transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn-main {
+    background: var(--brand);
+    color: #fff;
+  }
+  .btn-quiet {
+    background: var(--muted);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-main:hover { background: color-mix(in oklab, var(--brand) 86%, black); }
+    .btn-quiet:hover { background: color-mix(in oklab, var(--muted) 88%, var(--foreground)); }
+  }
+
+  .link {
+    @apply text-primary underline underline-offset-4 decoration-primary/40;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Children of a <Seen> box: they come in once, when the box is scrolled into view. `--i` is the place in the row. */
+  .rise {
+    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  [data-seen='no'] .rise {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  /* First load of a page. */
+  .enter {
+    animation: come-in 600ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* The trip of a message (journey.tsx): down on phones, to the right on wide screens. */
+  .trip {
+    transition: transform 2400ms var(--ease-in-out);
+  }
+  .stop {
+    background: var(--tint);
+    color: var(--primary);
+    transition: background-color 400ms ease, color 400ms ease;
+    transition-delay: calc(var(--i) * 620ms + 250ms);
+  }
+  [data-seen='no'] .stop {
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+  .journey[data-seen='yes'] .trip {
+    transform: translateY(100%);
+  }
+  @media (min-width: 64rem) {
+    .journey[data-seen='yes'] .trip {
+      transform: translateX(100%);
+    }
+  }
+
+  .question::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 250ms var(--ease-out), opacity 250ms var(--ease-out), content-visibility 250ms allow-discrete;
+  }
+  .question[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+  .question summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
-.bg-300\% {
-  background-size: 300% 300%;
+@keyframes come-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes wave {
+  25%, 75% { transform: rotate(-7deg); }
+  50% { transform: rotate(5deg); }
+}
+
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 250ms;
+}
+
+/* Less motion: things still fade, but nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .rise, .enter, [data-seen='no'] .rise {
+    transform: none !important;
+  }
+  .trip {
+    transition: none;
+  }
+  @keyframes come-in { from { opacity: 0; } }
+  @keyframes wave { from { opacity: 1; } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

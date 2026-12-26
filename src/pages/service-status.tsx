@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { CircleAlert, CircleCheck, CircleHelp, RefreshCw, TriangleAlert } from 'lucide-react';
-import { Layout } from '@/components/layout';
-import { summary, useStatus } from '@/lib/status';
+import { Page } from '@/components/page';
+import { summary, useStatus, useStore } from '@/lib/status';
 
 const LOOK = {
   good: { icon: CircleCheck, text: 'text-emerald-700 dark:text-emerald-400', card: 'border-emerald-600/40 bg-emerald-500/10' },
@@ -28,11 +28,11 @@ function Row({ name, detail, level, label }: { name: string; detail: ReactNode; 
   );
 }
 
-const link = 'text-primary hover:underline';
 const MODEL_LABEL = { good: 'Working', warn: 'Unsteady', bad: 'Having problems' };
 
 export default function ServiceStatus() {
   const query = useStatus();
+  const store = useStore();
   const { data, isError, isFetching, refetch, dataUpdatedAt, errorUpdatedAt } = query;
   const top = summary(query);
   const { icon: Icon, text, card } = LOOK[top.level ?? 'none'];
@@ -42,11 +42,8 @@ export default function ServiceStatus() {
   const paused = now?.state === 'paused';
 
   return (
-    <Layout>
-      <div className="pt-32 pb-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">App health</h1>
-        <p className="text-muted-foreground mb-10 text-lg">See whether iChatAI is working right now, and what to do if it is not working for you.</p>
-
+    <Page title="App health" intro="See whether iChatAI is working right now, and what to do if it is not working for you.">
+      <div className="max-w-3xl">
         <div className={`rounded-3xl border p-6 md:p-8 flex gap-4 ${card}`} role="status">
           <Icon className={`w-8 h-8 shrink-0 ${text}`} aria-hidden="true" />
           <div>
@@ -60,7 +57,7 @@ export default function ServiceStatus() {
           <button
             onClick={() => refetch()}
             disabled={isFetching}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 font-medium text-foreground hover:bg-muted disabled:opacity-60 transition-colors"
+            className="btn btn-quiet px-4 py-2 text-foreground disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 ${isFetching ? 'motion-safe:animate-spin' : ''}`} aria-hidden="true" />
             Check now
@@ -71,7 +68,7 @@ export default function ServiceStatus() {
           <section className="mt-12">
             <h2 className="text-2xl font-bold">{now.announcement.title || 'News'}</h2>
             <p className="mt-2 whitespace-pre-line">{now.announcement.body}</p>
-            {now.announcement.url && <a href={now.announcement.url} className={`mt-2 inline-block ${link}`}>Read more</a>}
+            {now.announcement.url && <a href={now.announcement.url} className="link mt-2 inline-block">Read more</a>}
           </section>
         )}
 
@@ -90,12 +87,12 @@ export default function ServiceStatus() {
                 name={model.name}
                 detail={model.description || 'AI model'}
                 level={paused ? null : model.level}
-                label={paused ? 'Paused' : model.level ? MODEL_LABEL[model.level] : 'Too few messages today to tell'}
+                label={paused ? 'Paused' : model.level ? MODEL_LABEL[model.level] : 'Too few messages to tell'}
               />
             ))}
             <Row
               name="Cloud backup"
-              detail={<>Runs between your phone and Google Drive. <a href="https://www.google.com/appsstatus/dashboard/" className={link}>See Google's own status page</a></>}
+              detail={<>Runs between your phone and Google Drive. <a href="https://www.google.com/appsstatus/dashboard/" className="link">See Google's own status page</a></>}
               level={null}
               label="Not checked here"
             />
@@ -108,14 +105,14 @@ export default function ServiceStatus() {
             <li>
               Update the app.{' '}
               {now?.version && <>The newest version is <strong>{now.version.name}</strong>{now.version.date && `, released ${now.version.date}`}. </>}
-              <a href={now?.version?.url || 'https://appgallery.huawei.com/#/app/C108762671'} className={link}>Get the newest version</a>
+              <a href={store} className="link">Get the newest version</a>
             </li>
             <li>If one model has problems, choose another one at the top of the chat.</li>
             <li>Close the app completely and open it again. Your chats are kept.</li>
-            <li>If it still fails, <Link href="/contact" className={link}>tell us what happens</Link>.</li>
+            <li>If it still fails, <Link href="/contact" className="link">tell us what happens</Link>.</li>
           </ul>
         </section>
       </div>
-    </Layout>
+    </Page>
   );
 }
