@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://ichatai-website.is-cool.dev/sitemap.xml
